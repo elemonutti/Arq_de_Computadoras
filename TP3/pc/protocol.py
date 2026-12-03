@@ -113,7 +113,7 @@ class Board:
     @classmethod
     def open_serial(cls, device: str, baud: int = BAUD_RATE, timeout: float = 1.0) -> "Board":
         import serial  # pyserial
-        return cls(serial.Serial(device, baud, bytesize=8, parity="N", stopbits=1, timeout=timeout))
+        return cls(serial.Serial(device, baud, bytesize=8, parity="N", stopbits=1, timeout=timeout, write_timeout=2))
 
     def close(self):
         if hasattr(self.port, "close"):
